@@ -1,0 +1,5 @@
+allowBuilds:
+  workerd: true
+  sharp: true
+  esbuild: false
+engineStrict: true

@@ -4,6 +4,7 @@
 	import logoLightBrown from '#lib/assets/cocohorn/cocohorn-light-brown.svg';
 	import logoGitHub from '#lib/assets/socials/GitHub_Invertocat_Black.svg';
 	import logoLinkedIn from '#lib/assets/socials/LinkedIn_InBug_Black.png';
+	import Activity from '#lib/components/Activity.svelte';
 
 	const socials = [
 		{ name: 'GitHub', href: 'https://github.com/cocowhal', logo: logoGitHub },
@@ -12,20 +13,10 @@
 
 	// The SVGs have empty space around the horn
 	const logoClass = '-mx-1.5 -my-1 h-9 w-auto md:-mx-2 md:-my-1.5';
-
-	function toggleTheme() {
-		const root = document.documentElement;
-		const current =
-			root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-		const next = current === 'dark' ? 'light' : 'dark';
-
-		root.dataset.theme = next;
-		localStorage.setItem('theme', next);
-	}
 </script>
 
 <header class="pt-3 md:min-h-16.25">
-	<nav class="site-shell flex items-center justify-between gap-4 py-2 md:py-2.5">
+	<nav class="site-shell flex items-center justify-between gap-3 py-2 md:py-2.5">
 		<a
 			class="flex shrink-0 items-center gap-2 text-xl leading-none md:text-2xl"
 			href={resolve('/')}
@@ -35,6 +26,7 @@
 			orahem.com
 		</a>
 		<div class="flex items-center gap-2 sm:gap-4">
+			<Activity />
 			{#each socials as { name, href, logo } (name)}
 				<a
 					{href}
@@ -43,14 +35,6 @@
 					aria-label={name}
 				></a>
 			{/each}
-			<button
-				type="button"
-				class="cursor-pointer text-sm hover:underline sm:text-base"
-				onclick={toggleTheme}
-			>
-				<span class="dark:hidden">dark mode</span>
-				<span class="hidden dark:inline">light mode</span>
-			</button>
 		</div>
 	</nav>
 </header>

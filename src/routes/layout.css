@@ -7,17 +7,6 @@
 	--default-font-family: var(--font-mono);
 }
 
-@custom-variant dark {
-	&:where([data-theme='dark'], [data-theme='dark'] *) {
-		@slot;
-	}
-	@media (prefers-color-scheme: dark) {
-		&:where(:root:not([data-theme]), :root:not([data-theme]) *) {
-			@slot;
-		}
-	}
-}
-
 :root {
 	color-scheme: light;
 	--text: #6c523b;

@@ -41,6 +41,6 @@
 <section class="site-shell flex flex-col gap-3 pb-8 md:text-center">
 	<h2 class="text-2xl font-bold md:text-3xl">this website was made with</h2>
 	<p>TypeScript, SvelteKit, pnpm</p>
-	<p>Photoshop, Inkscape</p>
+	<p>Photoshop, Inkscape, Aseprite</p>
 	<p>Good music, Lots of coffee</p>
 </section>

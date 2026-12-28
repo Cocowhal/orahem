@@ -40,7 +40,8 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter()
+			adapter: adapter(),
+			paths: { origin: 'https://orahem.com' }
 		})
 	],
 	devtools: { apply: 'serve', clientAuth: true }
